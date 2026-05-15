@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>용돈 기입장</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>용돈 기입장</h1>
+    <div class="actions">
+      <button id="btnExport" class="btn ghost">내보내기</button>
+      <label class="btn ghost">
+        가져오기
+        <input id="fileImport" type="file" accept="application/json" hidden />
+      </label>
+      <button id="btnReset" class="btn danger">초기화</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>새 기록 추가</h2>
+      <form id="entryForm" class="form-grid">
+        <label>
+          날짜
+          <input type="date" id="fDate" required />
+        </label>
+        <label>
+          구분
+          <select id="fType">
+            <option value="expense">지출</option>
+            <option value="income">수입</option>
+          </select>
+        </label>
+        <label>
+          카테고리
+          <input type="text" id="fCategory" list="categoryList" placeholder="예) 식비, 교통, 카페" required />
+          <datalist id="categoryList"></datalist>
+        </label>
+        <label>
+          금액 (원)
+          <input type="number" id="fAmount" min="0" step="1" required />
+        </label>
+        <label class="span-2">
+          메모
+          <input type="text" id="fMemo" placeholder="(선택)" />
+        </label>
+        <button type="submit" class="btn primary span-2">추가</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>월 예산</h2>
+      <div class="budget-row">
+        <input type="number" id="budgetInput" min="0" step="1000" placeholder="예) 500000" />
+        <button id="btnSaveBudget" class="btn">저장</button>
+        <span id="budgetStatus" class="budget-status"></span>
+      </div>
+      <div class="progress"><div id="budgetBar" class="progress-bar"></div></div>
+    </section>
+
+    <section class="summary-row">
+      <div class="stat-card income"><span class="label">총 수입</span><span id="sumIncome" class="value">0</span></div>
+      <div class="stat-card expense"><span class="label">총 지출</span><span id="sumExpense" class="value">0</span></div>
+      <div class="stat-card balance"><span class="label">잔액</span><span id="sumBalance" class="value">0</span></div>
+      <div class="stat-card count"><span class="label">기록 수</span><span id="sumCount" class="value">0</span></div>
+    </section>
+
+    <section class="card">
+      <h2>인사이트</h2>
+      <div class="charts-grid">
+        <div class="chart-wrap"><canvas id="chartCategory"></canvas></div>
+        <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+      </div>
+      <ul id="insightList" class="insight-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>기록 목록</h2>
+      <div class="filter-bar">
+        <input type="date" id="filterFrom" />
+        <span>~</span>
+        <input type="date" id="filterTo" />
+        <select id="filterType">
+          <option value="">전체</option>
+          <option value="expense">지출</option>
+          <option value="income">수입</option>
+        </select>
+        <select id="filterCategory"><option value="">카테고리 전체</option></select>
+        <input type="text" id="filterKeyword" placeholder="메모 검색" />
+        <select id="sortKey">
+          <option value="date-desc">날짜 최신순</option>
+          <option value="date-asc">날짜 오래된순</option>
+          <option value="amount-desc">금액 많은순</option>
+          <option value="amount-asc">금액 적은순</option>
+        </select>
+        <button id="btnClearFilter" class="btn ghost">필터 해제</button>
+      </div>
+      <div class="table-wrap">
+        <table id="entryTable">
+          <thead>
+            <tr>
+              <th>날짜</th><th>구분</th><th>카테고리</th><th>금액</th><th>메모</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="emptyMsg" class="empty">아직 기록이 없어요. 첫 항목을 추가해보세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
